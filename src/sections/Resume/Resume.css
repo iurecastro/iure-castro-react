@@ -1,0 +1,264 @@
+/* ===== Resume Section ===== */
+.resume .resume-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  color: var(--secondary-color);
+  border-bottom: 2px solid var(--primary-color);
+  display: inline-block;
+}
+
+[data-theme="dark"] .resume .resume-title {
+  color: #fff;
+}
+
+/* ===== Summary ===== */
+.about-summary .lead {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.about-summary p {
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.work-authorisation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ===== Timeline Items ===== */
+.resume .resume-item {
+  padding: 0 0 30px 25px;
+  margin-top: -2px;
+  border-left: 3px solid var(--primary-color);
+  position: relative;
+}
+
+.resume .resume-item::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  left: -10px;
+  top: 5px;
+  background: var(--primary-color);
+  border: 3px solid var(--bg-color);
+  box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+[data-theme="dark"] .resume .resume-item::before {
+  border-color: var(--bg-color);
+}
+
+.resume .resume-item h4 {
+  line-height: 1.3;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 8px;
+}
+
+[data-theme="dark"] .resume .resume-item h4 {
+  color: #fff;
+}
+
+.resume .resume-item h5 {
+  font-size: 14px;
+  background: var(--card-bg);
+  padding: 5px 15px;
+  display: inline-block;
+  font-weight: 600;
+  margin-bottom: 10px;
+  border-radius: 50px;
+  color: var(--text-muted);
+}
+
+.duration-badge {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.resume .resume-item .company-info {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.resume .resume-item .exp-description {
+  color: var(--text-muted);
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* ===== Experience Highlights ===== */
+.exp-highlights {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
+
+.exp-highlights li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 6px;
+  font-size: 14px;
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+.exp-highlights li::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-weight: bold;
+}
+
+/* ===== Tech Tags ===== */
+.tech-badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: var(--card-bg) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .tech-badge {
+  background: #2a2a2a !important;
+  color: #e4e6ed !important;
+  border-color: #3a3a3a;
+}
+
+/* ===== Certifications ===== */
+.certifications-section {
+  margin-top: 30px;
+}
+
+.cert-category-header {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.cert-list .cert-item {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.cert-list .cert-item:last-child {
+  border-bottom: none;
+}
+
+.cert-item-header strong {
+  font-size: 14px;
+  color: var(--text-color);
+  display: block;
+  margin-bottom: 4px;
+}
+
+[data-theme="dark"] .cert-item-header strong {
+  color: #e4e6ed;
+}
+
+.cert-item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.cert-issuer {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+.cert-date,
+.cert-id {
+  color: var(--text-muted);
+}
+
+.cert-id {
+  font-family: monospace;
+  font-size: 11px;
+}
+
+/* ===== Courses ===== */
+.courses-list .course-item {
+  padding: 6px 0;
+  font-size: 13px;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.courses-list .course-item:last-child {
+  border-bottom: none;
+}
+
+[data-theme="dark"] .courses-list .course-item {
+  color: #ccc;
+}
+
+/* ===== Volunteering ===== */
+.volunteering-highlights {
+  list-style: none;
+  padding-left: 0;
+}
+
+.volunteering-highlights li {
+  position: relative;
+  padding-left: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.volunteering-highlights li::before {
+  content: '♦';
+  position: absolute;
+  left: 0;
+  color: var(--primary-color);
+  font-size: 10px;
+  top: 4px;
+}
+
+/* ===== Accordion Dark Mode ===== */
+[data-theme="dark"] .accordion-item {
+  background: var(--card-bg);
+  border-color: var(--border-color);
+}
+
+[data-theme="dark"] .accordion-button {
+  background: var(--card-bg);
+  color: #fff;
+}
+
+[data-theme="dark"] .accordion-button:notcollapsed {
+  background: var(--card-bg);
+}
+
+[data-theme="dark"] .accordion-button::after {
+  filter: invert(1);
+}
+
+[data-theme="dark"] .accordion-body {
+  background: var(--card-bg);
+  color: var(--text-color);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 991px) {
+  .resume .col-lg-6 {
+    margin-bottom: 40px;
+  }
+}

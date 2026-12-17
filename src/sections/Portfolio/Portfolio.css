@@ -1,0 +1,82 @@
+.portfolio .filter-btn {
+  border-radius: 50px;
+  padding: 8px 20px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.portfolio-item {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.portfolio-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Wrapper para a imagem e efeito de overlay */
+.portfolio-item .img-wrapper {
+  position: relative;
+  overflow: hidden;
+  height: 250px; /* Altura fixa para uniformidade */
+}
+
+.portfolio-item .portfolio-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.portfolio-item:hover .portfolio-img {
+  transform: scale(1.05);
+}
+
+/* Overlay que aparece no hover */
+.portfolio-item .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.portfolio-item:hover .overlay {
+  opacity: 1;
+}
+
+.portfolio-item .card-body {
+  padding: 20px;
+}
+
+.portfolio-item .card-title {
+  color: var(--text-color);
+  margin-bottom: 10px;
+}
+
+[data-theme="dark"] .portfolio-item .card-title {
+  color: #fff;
+}
+
+/* Ajustes para o Modal no Dark Mode */
+[data-theme="dark"] .modal-content {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom: 1px solid var(--border-color);
+}
+
+[data-theme="dark"] .btn-close {
+  filter: invert(1); /* Deixa o X branco no dark mode */
+}

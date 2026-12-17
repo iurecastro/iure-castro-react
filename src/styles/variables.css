@@ -1,0 +1,36 @@
+:root {
+  /* Light Theme */
+  --primary-color: #149ddd;
+  --secondary-color: #0e2c44;
+  --accent-color: #149ddd;
+  --bg-color: #ffffff;
+  --text-color: #272829;
+  --text-muted: #6f7178;
+  --card-bg: #f5f5f5;
+  --border-color: #e4e6ed;
+  
+  /* Typography */
+  --font-heading: 'Raleway', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+  
+  /* Spacing */
+  --section-padding: 60px 0;
+  --container-max-width: 1140px;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme */
+  --primary-color: #149ddd;
+  --secondary-color: #0e2c44;
+  --accent-color: #149ddd;
+  --bg-color: #1a1a1a;
+  --text-color: #e4e6ed;
+  --text-muted: #a0a0a0;
+  --card-bg: #2a2a2a;
+  --border-color: #3a3a3a;
+}
+
+[data-theme="dark"] body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}

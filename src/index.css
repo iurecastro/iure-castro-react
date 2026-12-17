@@ -1,0 +1,13 @@
+@import './styles/global.css';
+
+/* Bootstrap overrides */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+#root {
+  min-height: 100vh;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
