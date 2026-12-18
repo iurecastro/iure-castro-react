@@ -122,25 +122,7 @@ const Contact = () => {
             </div>
 
             {/* --- Map --- */}
-            <div className="map-wrapper mt-4">
-              <div className="map-overlay-card">
-                <i className="bx bx-map-pin"></i>
-                <div>
-                  <strong>Iure Castro</strong>
-                  <p>London, UK</p>
-                </div>
-              </div>
-              <iframe
-                title="Location - London, UK"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158858.47339872136!2d-0.24168159999999998!3d51.5285582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21ab75%3A0xd9ff1d1b1a5e3f76!2sLondon%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
-                width="100%"
-                height="300"
-                style={{ border: 0, borderRadius: '12px' }}
-                allowFullScreen=""
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              ></iframe>
-            </div>
+         
           </Col>
 
           {/* ===== RIGHT COLUMN: Form ===== */}
@@ -184,6 +166,7 @@ const Contact = () => {
                     </Form.Group>
                   </Col>
                 </Row>
+
 
                 <Form.Group className="mb-3" controlId="formSubject">
                   <Form.Label>
@@ -235,6 +218,26 @@ const Contact = () => {
             </div>
           </Col>
         </Row>
+
+           <div className="map-wrapper mt-4">
+              <div className="map-overlay-card">
+                <i className="bx bx-map-pin"></i>
+                <div>
+                  <strong>Iure Castro</strong>
+                  <p>London, UK</p>
+                </div>
+              </div>
+              <iframe
+                title="Location - London, UK"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d158858.47339872136!2d-0.24168159999999998!3d51.5285582!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21ab75%3A0xd9ff1d1b1a5e3f76!2sLondon%2C%20UK!5e0!3m2!1sen!2sus!4v1700000000000!5m2!1sen!2sus"
+                width="100%"
+                height="300"
+                style={{ border: 0, borderRadius: '12px' }}
+                allowFullScreen=""
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
       </Container>
 
       {/* ===== Toast Notification ===== */}
