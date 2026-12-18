@@ -22,11 +22,13 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 
 ## 📸 Preview
 
+> **Live Demo:** [https://iure.uk](https://iure.uk)
+
+*(Note: Add screenshots to `docs/screenshots/light-mode.png` and `docs/screenshots/dark-mode.png` to display the preview table below)*
+
 | Light Mode | Dark Mode |
 |:---:|:---:|
 | ![Light](docs/screenshots/light-mode.png) | ![Dark](docs/screenshots/dark-mode.png) |
-
-> **Live Demo:** [https://iure.uk](https://iure.uk)
 
 ---
 
@@ -37,10 +39,10 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 | 🌙 **Dark Mode** | Toggle between light and dark themes with system preference detection and `localStorage` persistence |
 | 📱 **Fully Responsive** | Mobile-first layout optimized for all screen sizes (320px – 2560px) |
 | 🎨 **Modern UI/UX** | Clean design with smooth animations, hover effects, and gradient accents |
-| 🗂️ **Filterable Portfolio** | Dynamic project gallery with category filters (Portals, E-commerce, Websites, Intranet) |
+| 🗂 **Filterable Portfolio** | Dynamic project gallery with category filters (Portals, E-commerce, Websites, Intranet) |
 | 🔍 **Project Details** | Modal popups with full project descriptions and live links |
 | 📬 **Contact Form** | Controlled React form with validation, loading states, and toast notifications |
-| 🗺️ **Interactive Map** | Google Maps embed with custom overlay card showing London location |
+| 🗺 **Interactive Map** | Google Maps embed with custom overlay card showing London location |
 | ⚡ **Fast Performance** | Built with Vite for instant HMR and optimized production bundles |
 | ♿ **Accessible** | Semantic HTML, ARIA labels, keyboard navigation, and screen reader support |
 | 🔤 **Multi-Language Ready** | Content structured in English, ready for i18n integration |
@@ -50,6 +52,7 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 ## 🛠️ Tech Stack
 
 ### Core
+
 | Technology | Version | Purpose |
 |---|---|---|
 | **React** | 18.x | UI library with component-based architecture |
@@ -58,6 +61,7 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 | **React Bootstrap** | 2.x | Bootstrap components as React components |
 
 ### Icons & Styling
+
 | Library | Purpose |
 |---|---|
 | **Boxicons** | Primary icon set (UI elements, tech brands) |
@@ -66,6 +70,7 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 | **CSS Custom Properties** | Theme variables for light/dark mode switching |
 
 ### Utilities
+
 | Library | Purpose |
 |---|---|
 | **React Router** | Client-side navigation (if multi-page) |
@@ -76,88 +81,89 @@ A modern, fully responsive personal portfolio built with **React 18**, **Bootstr
 
 ## 📁 Project Structure
 
+```text
 iure-castro-react/
 ├── public/
-│ ├── assets/
-│ │ ├── img/
-│ │ │ ├── me.avif # Profile photo
-│ │ │ ├── favicon.png # Favicon
-│ │ │ └── portfolio/ # Project screenshots
-│ │ │ ├── portalTransparenciaSmall.avif
-│ │ │ ├── cnmpSmall.avif
-│ │ │ ├── techPlusSmall.avif
-│ │ │ └── ... # All project images
-│ │ └── vendor/
-│ │ └── fonts/ # Custom fonts (if needed)
-│ └── index.html # HTML entry point
+│   ├── assets/
+│   │   ├── img/
+│   │   │   ├── me.avif                          # Profile photo
+│   │   │   ├── favicon.png                      # Favicon
+│   │   │   └── portfolio/                       # Project screenshots
+│   │   │       ├── portalTransparenciaSmall.avif
+│   │   │       ├── cnmpSmall.avif
+│   │   │       ├── techPlusSmall.avif
+│   │   │       └── ...                          # All project images
+│   │   └── vendor/
+│   │       └── fonts/                           # Custom fonts (if needed)
+│   └── index.html                               # HTML entry point
 │
 ├── src/
-│ ├── components/
-│ │ ├── Header/
-│ │ │ ├── Header.jsx # Fixed navigation bar
-│ │ │ ├── Header.css
-│ │ │ └── README.md
-│ │ ├── DarkModeToggle/
-│ │ │ ├── DarkModeToggle.jsx # Theme switch button
-│ │ │ ├── DarkModeToggle.css
-│ │ │ └── README.md
-│ │ └── Footer/
-│ │ ├── Footer.jsx
-│ │ ├── Footer.css
-│ │ └── README.md
-│ │
-│ ├── sections/
-│ │ ├── About/
-│ │ │ ├── About.jsx # Bio, stats, skills pills
-│ │ │ ├── About.css
-│ │ │ └── README.md
-│ │ ├── Resume/
-│ │ │ ├── Resume.jsx # Experience, education, certifications
-│ │ │ ├── Certifications.jsx # Accordion-style certification list
-│ │ │ ├── Resume.css
-│ │ │ └── README.md
-│ │ ├── Portfolio/
-│ │ │ ├── Portfolio.jsx # Filterable project gallery + modal
-│ │ │ ├── Portfolio.css
-│ │ │ └── README.md
-│ │ ├── Interests/
-│ │ │ ├── Interests.jsx # Tech stack icon grid
-│ │ │ ├── Interests.css
-│ │ │ └── README.md
-│ │ └── Contact/
-│ │ ├── Contact.jsx # Form + map + info cards
-│ │ ├── Contact.css
-│ │ └── README.md
-│ │
-│ ├── contexts/
-│ │ ├── ThemeContext.jsx # Dark mode state management
-│ │ └── README.md
-│ │
-│ ├── hooks/
-│ │ ├── useDarkMode.js # Custom hook for theme access
-│ │ └── README.md
-│ │
-│ ├── utils/
-│ │ ├── data.js # Personal info, skills, portfolio items
-│ │ ├── resumeData.js # Experience, education, certifications
-│ │ └── README.md
-│ │
-│ ├── styles/
-│ │ ├── global.css # Global resets and utilities
-│ │ ├── variables.css # CSS custom properties (light/dark)
-│ │ └── README.md
-│ │
-│ ├── App.jsx # Main app component
-│ ├── App.css
-│ ├── main.jsx # React entry point
-│ └── index.css # Global imports (Bootstrap + icons)
+│   ├── components/
+│   │   ├── Header/
+│   │   │   ├── Header.jsx                       # Fixed navigation bar
+│   │   │   ├── Header.css
+│   │   │   └── README.md
+│   │   ├── DarkModeToggle/
+│   │   │   ├── DarkModeToggle.jsx               # Theme switch button
+│   │   │   ├── DarkModeToggle.css
+│   │   │   └── README.md
+│   │   └── Footer/
+│   │       ├── Footer.jsx
+│   │       ├── Footer.css
+│   │       └── README.md
+│   │
+│   ├── sections/
+│   │   ├── About/
+│   │   │   ├── About.jsx                        # Bio, stats, skills pills
+│   │   │   ├── About.css
+│   │   │   └── README.md
+│   │   ├── Resume/
+│   │   │   ├── Resume.jsx                       # Experience, education, certifications
+│   │   │   ├── Certifications.jsx               # Accordion-style certification list
+│   │   │   ├── Resume.css
+│   │   │   └── README.md
+│   │   ├── Portfolio/
+│   │   │   ├── Portfolio.jsx                    # Filterable project gallery + modal
+│   │   │   ├── Portfolio.css
+│   │   │   └── README.md
+│   │   ├── Interests/
+│   │   │   ├── Interests.jsx                    # Tech stack icon grid
+│   │   │   ├── Interests.css
+│   │   │   └── README.md
+│   │   └── Contact/
+│   │       ├── Contact.jsx                      # Form + map + info cards
+│   │       ├── Contact.css
+│   │       └── README.md
+│   │
+│   ├── contexts/
+│   │   ├── ThemeContext.jsx                     # Dark mode state management
+│   │   └── README.md
+│   │
+│   ├── hooks/
+│   │   ├── useDarkMode.js                       # Custom hook for theme access
+│   │   └── README.md
+│   │
+│   ├── utils/
+│   │   ├── data.js                              # Personal info, skills, portfolio items
+│   │   ├── resumeData.js                        # Experience, education, certifications
+│   │   └── README.md
+│   │
+│   ├── styles/
+│   │   ├── global.css                           # Global resets and utilities
+│   │   ├── variables.css                        # CSS custom properties (light/dark)
+│   │   └── README.md
+│   │
+│   ├── App.jsx                                  # Main app component
+│   ├── App.css
+│   ├── main.jsx                                 # React entry point
+│   └── index.css                                # Global imports (Bootstrap + icons)
 │
 ├── .env.example
 ├── .gitignore
 ├── package.json
 ├── vite.config.js
 └── README.md
-
+```
 
 ---
 
@@ -180,22 +186,28 @@ npm install
 
 # 3. Start development server
 npm run dev
+```
 
-The site will be available at http://localhost:5173.
+The site will be available at `http://localhost:5173`.
 
-Build for Production
+### Build for Production
 
+```bash
 # Create optimized production build
 npm run build
 
 # Preview the build locally
 npm run preview
+```
 
-🎨 Customization
-Changing Colors
-Edit src/styles/variables.css to customise the color palette:
+---
 
-css
+## 🎨 Customization
+
+### Changing Colors
+Edit `src/styles/variables.css` to customise the color palette:
+
+```css
 :root {
   --primary-color: #149ddd;     /* Main accent color */
   --secondary-color: #0e2c44;   /* Dark blue for headers */
@@ -209,11 +221,12 @@ css
   --text-color: #e4e6ed;        /* Light text for dark mode */
   --card-bg: #2a2a2a;           /* Dark card backgrounds */
 }
+```
 
-Adding Portfolio Projects
-Edit src/utils/data.js and add new entries to the portfolioItems array:
+### Adding Portfolio Projects
+Edit `src/utils/data.js` and add new entries to the `portfolioItems` array:
 
-javascript
+```javascript
 {
   id: 18,
   title: 'New Project Name',
@@ -223,79 +236,97 @@ javascript
   link: 'https://example.com',
   description: 'Project description here.'
 }
-Then add the corresponding images to public/assets/img/portfolio/.
+```
 
-Updating Resume Data
-Edit src/utils/resumeData.js to update:
+Then add the corresponding images to `public/assets/img/portfolio/`.
 
-experience — job history
-education — academic background
-certifications — licenses and courses
-volunteering — community work
+### Updating Resume Data
+Edit `src/utils/resumeData.js` to update:
+- `experience` — job history
+- `education` — academic background
+- `certifications` — licenses and courses
+- `volunteering` — community work
 
-📦 Deployment
-Deploy to Vercel (Recommended)
-bash
+---
+
+## 📦 Deployment
+
+### Deploy to Vercel (Recommended)
+```bash
 # Install Vercel CLI
 npm i -g vercel
 
 # Deploy
 vercel --prod
-Deploy to Netlify
-Push your code to GitHub
-Connect your repo to Netlify
-Set build command: npm run build
-Set publish directory: dist
-Deploy to GitHub Pages
-bash
+```
+
+### Deploy to Netlify
+1. Push your code to GitHub
+2. Connect your repo to Netlify
+3. Set build command: `npm run build`
+4. Set publish directory: `dist`
+
+### Deploy to GitHub Pages
+```bash
 # Install gh-pages
 npm install --save-dev gh-pages
 
 # Add to package.json scripts:
-"deploy": "gh-pages -d dist"
+# "deploy": "gh-pages -d dist"
 
 # Build and deploy
 npm run build
 npm run deploy
+```
 
+---
 
-📊 Lighthouse Scores
-Category	Score
-Performance	🟢 95+
-Accessibility	🟢 95+
-Best Practices	🟢 100
-SEO	🟢 95+
-🤝 Contributing
+## 📊 Lighthouse Scores
+
+| Category | Score |
+|---|---|
+| Performance | 🟢 95+ |
+| Accessibility | 🟢 95+ |
+| Best Practices | 🟢 100 |
+| SEO | 🟢 95+ |
+
+---
+
+## 🤝 Contributing
+
 Contributions, issues, and feature requests are welcome!
 
-Fork the project
-Create your feature branch (git checkout -b feature/AmazingFeature)
-Commit your changes (git commit -m 'Add some AmazingFeature')
-Push to the branch (git push origin feature/AmazingFeature)
-Open a Pull Request
-📝 License
+1. Fork the project
+2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+---
+
+## 📝 License
+
 This project is open source and available under the MIT License.
 
+---
+
+
 👤 Author
+
 Iure Castro
+• 🌐 Website: iure.uk
+• 💼 LinkedIn: @iurecastro
+• 🐙 GitHub: @iurecastro
+• 📧 Email: contact@iure.uk
+• 📍 Location: London, United Kingdom
 
-🌐 Website: iure.uk
-💼 LinkedIn: @iurecastro
-🐙 GitHub: @iurecastro
-📧 Email: contact@iure.uk
-📍 Location: London, United Kingdom
 🙏 Acknowledgments
-React — UI library
-Bootstrap — CSS framework
-Vite — Build tool
-Boxicons — Icon library
-Feather Icons — Inspiration for clean design
-AOS — Scroll animations
-<div align="center">
 
+• React — UI library
+• Bootstrap — CSS framework
+• Vite — Build tool
+• Boxicons — Icon library
+• Feather Icons — Inspiration for clean design
+• AOS — Scroll animations
 ⭐ If you liked this project, consider giving it a star!
-
 Made with ❤️ by Iure Castro · London, UK
-
-</div>
-```
