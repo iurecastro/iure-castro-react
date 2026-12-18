@@ -243,7 +243,7 @@
   color: #fff;
 }
 
-[data-theme="dark"] .accordion-button:notcollapsed {
+[data-theme="dark"] .accordion-button:not(.collapsed) {
   background: var(--card-bg);
 }
 
