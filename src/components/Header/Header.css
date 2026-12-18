@@ -1,151 +1,202 @@
+/* ===== VARIÁVEIS (Fallback se não estiverem no global) ===== */
+:root {
+  --header-bg: #0b2239; /* Azul escuro profundo */
+  --header-height: 80px;
+  --accent-color: #149ddd;
+  --text-light: #ffffff;
+}
 
-/* Garante que o header fique fixo e acima de tudo */
+/* ===== BASE ===== */
 .header {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
-  z-index: 1030;
-  background-color: #0b2239; /* Seu azul escuro */
-  padding: 12px 0;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  background-color: var(--header-bg);
+  z-index: 1030; /* Acima do conteúdo */
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
 }
 
-/* Cor branca/clara para os links inativos no fundo escuro */
-.header .nav-links .nav-link {
-  color: rgba(255, 255, 255, 0.85) !important;
-  font-weight: 500;
-  padding: 6px 14px !important;
-  border-radius: 6px;
-  transition: all 0.2s ease;
+/* ===== NAVBAR LAYOUT ===== */
+.custom-navbar {
+  padding-top: 0;
+  padding-bottom: 0;
+  min-height: var(--header-height);
 }
 
-/* Hover suave */
-.header .nav-links .nav-link:hover {
-  color: #ffffff !important;
-  background-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Apenas o item realmente ativo ganha o fundo azul claro */
-.header .nav-links .nav-link.active {
-  color: #ffffff !important;
-  background-color: #2196f3 !important;
-}
-
-/* Corrige o ícone do LinkedIn e o botão hambúrguer no fundo escuro */
-.header .social-links a {
-  color: #ffffff;
-  font-size: 1.25rem;
-  display: flex;
+/* Ajuste do Container para alinhar verticalmente */
+.custom-navbar .container {
   align-items: center;
 }
 
-.header .navbar-toggler {
-  filter: invert(1); /* Deixa os 3 tracinhos do menu mobile brancos */
-}
-
-
-
-.header {
-  /*background: var(--secondary-color);*/
-    background: #3180d4;
-  padding: 15px 0;
-  position: fixed;
-  left: 0;
-  top: 0;
-  right: 0;
-  z-index: 997;
-  height: 80px;
-  transition: all 0.5s;
-}
-
-.header-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+/* ===== BRAND ===== */
+.brand-wrapper {
+  line-height: 1;
+  text-decoration: none;
 }
 
 .site-title {
-  margin: 0;
-  padding: 0;
-  font-size: 28px;
-  line-height: 1;
-  font-family: var(--font-heading);
+  font-size: 24px;
   font-weight: 700;
-}
-
-.site-title a {
-  color: #fff;
-  text-decoration: none;
-}
-
-.site-title a:hover {
-  color: var(--primary-color);
+  color: var(--text-light);
+  margin: 0;
+  letter-spacing: 0.5px;
 }
 
 .site-subtitle {
-  font-size: 16px;
-  color: #fff;
-  margin: 0;
-  padding: 0;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
   font-weight: 400;
-  letter-spacing: 1px;
-  font-family: var(--font-body);
 }
 
-.navbar {
-  display: flex;
-  align-items: center;
-}
-
-.nav-links {
-  display: flex;
-  list-style: none;
-  margin: 0;
+/* ===== TOGGLER (Mobile) ===== */
+.custom-toggler {
+  border: none;
   padding: 0;
-  gap: 20px;
 }
 
-.nav-link {
-  color: #fff;
-  text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 4px;
-  transition: all 0.3s;
+.custom-toggler:focus {
+  box-shadow: none;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  background: var(--primary-color);
-  color: #fff;
+/* Ícone hamburguer branco */
+.custom-toggler .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
 }
 
-.social-links {
-  display: flex;
-  align-items: center;
-  gap: 15px;
+/* ===== NAV LINKS ===== */
+.nav-links {
+  /* Mobile: Centralizado e com espaçamento */
+  text-align: center;
+  width: 100%;
+}
+
+.nav-links .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 0; /* Mais espaço vertical no mobile */
+  transition: color 0.3s ease;
+}
+
+.nav-links .nav-link:hover,
+.nav-links .nav-link.active {
+  color: var(--accent-color);
+}
+
+/* Efeito sublinhado animado (apenas desktop) */
+@media (min-width: 992px) {
+  .nav-links .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .nav-links .nav-link:hover::after,
+  .nav-links .nav-link.active::after {
+    width: 100%;
+  }
+}
+
+/* ===== ACTIONS (Social + Dark Mode) ===== */
+.header-actions {
+  margin-top: 15px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .social-links a {
-  color: #fff;
-  font-size: 24px;
-  transition: color 0.3s;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 18px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
 }
 
 .social-links a:hover {
-  color: var(--primary-color);
+  color: var(--accent-color);
+  transform: translateY(-2px);
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .header-content {
-    flex-direction: column;
-    gap: 15px;
+/* Badge LFX personalizado */
+.lfx-badge {
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.social-links a:hover .lfx-badge {
+  border-color: var(--accent-color);
+  background: rgba(20, 157, 221, 0.1);
+}
+
+.vertical-divider {
+  width: 1px;
+  height: 24px;
+  background-color: rgba(255, 255, 255, 0.2);
+  margin: 0 5px;
+}
+
+/* ===== MOBILE SPECIFIC FIXES ===== */
+@media (max-width: 991px) {
+  .header {
+    padding: 10px 0;
   }
-  
+
+  /* Menu expandido no mobile */
+  .navbar-collapse {
+    background-color: var(--header-bg);
+    margin-top: 10px;
+    border-radius: 8px;
+    padding: 0 15px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+
+  /* Esconder subtitle no mobile para economizar espaço */
+  .site-subtitle {
+    display: none; 
+  }
+}
+
+/* ===== DESKTOP OVERRIDES (min-width: 992px) ===== */
+@media (min-width: 992px) {
+  .header {
+    height: var(--header-height);
+    display: flex;
+    align-items: center;
+  }
+
+  .custom-navbar {
+    width: 100%;
+  }
+
   .nav-links {
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 10px; /* Espaçamento entre links */
+  }
+
+  .nav-links .nav-link {
+    padding: 8px 15px;
+  }
+
+  .header-actions {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
   }
 }
-
+@media (min-width: 992px) {
+    .navbar-expand-lg .navbar-collapse {
+        padding-left: 50px;
+    }
+}
