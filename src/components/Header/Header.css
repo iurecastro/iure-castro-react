@@ -164,8 +164,11 @@
   }
 
   /* Esconder subtitle no mobile para economizar espaço */
+  span.site-subtitle.d-none.d-lg-block{
+    display: block!important;
+  }
   .site-subtitle {
-    display: none; 
+    display: none;
   }
 }
 

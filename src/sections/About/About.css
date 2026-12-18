@@ -11,14 +11,82 @@
   position: relative;
 }
 
+
 .profile-ring {
   width: 280px;
   height: 280px;
   border-radius: 50%;
   padding: 6px;
-  background: linear-gradient(135deg, var(--primary-color), #6f42c1, #e96228);
+  /* background: linear-gradient(135deg, var(--primary-color), #6f42c1, #e96228); */
   /*animation: rotateGradient 6s linear infinite;*/
+    background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
 }
+
+
+
+
+
+
+
+
+/************************ Efeito que gira *********************/
+
+.profile-ring {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    padding: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    /* Brilho externo suave */
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.35);
+}
+
+/* Camada do degradê que gira */
+.profile-ring::before {
+    content: "";
+    position: absolute;
+    inset: -50%; /* Deixa maior para não cortar nos cantos ao girar */
+    background: conic-gradient(
+        from 0deg,
+        #aa771c,
+        #bf953f,
+        #fcf6ba,
+        #ffffff, /* Ponto máximo de brilho */
+        #fcf6ba,
+        #b38728,
+        #aa771c
+    );
+    animation: spinGold 4s linear infinite;
+    z-index: 0;
+}
+
+/* Garante que a foto fique por cima do brilho girando */
+.profile-ring > * {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+@keyframes spinGold {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/************************ Fim Efeito que gira *********************/
+
+
+
+
+
+
 
 @keyframes rotateGradient {
   0% { filter: hue-rotate(0deg); }
