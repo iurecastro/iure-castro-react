@@ -206,7 +206,7 @@ const Contact = () => {
                     placeholder="Project Inquiry"
                     value={formData.subject}
                     onChange={handleChange}
-                    required
+                    disabled
                   />
                 </Form.Group>
 
